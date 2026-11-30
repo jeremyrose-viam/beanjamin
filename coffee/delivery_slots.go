@@ -206,7 +206,7 @@ func (s *beanjaminCoffee) detectDeliverySlots(ctx context.Context) ([]deliverySl
 	if len(detections) == 0 {
 		return nil, nil
 	}
-	fs, fsInputs, err := s.currentInputs(ctx)
+	fs, fsInputs, err := s.armOnlyInputs(ctx)
 	if err != nil {
 		return nil, err
 	}
