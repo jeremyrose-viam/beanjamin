@@ -9,7 +9,6 @@ import (
 )
 
 func TestSeatOnSurface(t *testing.T) {
-	// A table whose top face is Z=700 under the origin.
 	boxes := []SurfaceBox{{minX: -100, maxX: 100, minY: -100, maxY: 100, topZ: 700}}
 	const clearance = 1.0
 

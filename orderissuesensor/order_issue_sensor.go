@@ -35,7 +35,6 @@ func init() {
 // issue_sensor_name instead.
 type Config struct{}
 
-// Validate accepts any config; the model has no attributes.
 func (cfg *Config) Validate(string) ([]string, []string, error) {
 	return nil, nil, nil
 }

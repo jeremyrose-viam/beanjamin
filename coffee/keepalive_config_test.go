@@ -31,8 +31,6 @@ func TestParseClock(t *testing.T) {
 	}
 }
 
-// validKeepAlive is a KeepAlive that parses cleanly, for tests that mutate one
-// field at a time.
 func validKeepAlive() *KeepAlive {
 	return &KeepAlive{
 		AutoStart: "07:45",
@@ -67,7 +65,6 @@ func TestNewKeepAliveWindowErrors(t *testing.T) {
 		})
 	}
 
-	// The happy path, including case-insensitive and padded day names.
 	ka := validKeepAlive()
 	ka.Days = []string{"Mon", " tue "}
 	w, err := newKeepAliveWindow(ka)
@@ -100,7 +97,7 @@ func TestKeepAliveWindowDefaultDays(t *testing.T) {
 }
 
 func TestKeepAliveWindowContains(t *testing.T) {
-	w, err := newKeepAliveWindow(validKeepAlive()) // 07:45–17:00 America/New_York, Mon–Fri
+	w, err := newKeepAliveWindow(validKeepAlive())
 	if err != nil {
 		t.Fatalf("newKeepAliveWindow: %v", err)
 	}
@@ -130,10 +127,6 @@ func TestKeepAliveWindowContains(t *testing.T) {
 	}
 }
 
-// TestKeepAliveWindowContainsAcrossDST proves the window is compared in local
-// wall-clock time, not as a fixed UTC offset. 12:30 UTC is 07:30 EST in January
-// (outside a 07:45 open) but 08:30 EDT in July (inside it) — the same instant of
-// day falling on opposite sides of the boundary.
 func TestKeepAliveWindowContainsAcrossDST(t *testing.T) {
 	w, err := newKeepAliveWindow(validKeepAlive())
 	if err != nil {
@@ -162,7 +155,6 @@ func TestKeepAliveWindowContainsAcrossDST(t *testing.T) {
 }
 
 func TestKeepAliveGetters(t *testing.T) {
-	// Unset fields fall back to the defaults.
 	ka := validKeepAlive()
 	if got, want := ka.idleThreshold(), time.Duration(defaultKeepAliveAfterMin*float64(time.Minute)); got != want {
 		t.Errorf("idleThreshold() = %v, want %v", got, want)
@@ -174,7 +166,6 @@ func TestKeepAliveGetters(t *testing.T) {
 		t.Errorf("hold() = %v, want %v", got, want)
 	}
 
-	// Configured values win.
 	ka.AfterMin = 30
 	ka.CheckIntervalMin = 2
 	ka.HoldSec = 1.5

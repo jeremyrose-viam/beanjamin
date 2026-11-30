@@ -60,9 +60,6 @@ func TestShelfTileCenters(t *testing.T) {
 			),
 			dims:    r3.Vector{X: 800, Y: 200, Z: 20},
 			spacing: 120, margin: 60,
-			// 90deg around Z maps local +X -> world +Y. Local Z stays world Z.
-			// shelf center is at (1000, 500, 100); top face Z = 110.
-			// Local x in [-300..300] -> world y in [500-300..500+300] = [200..800].
 			want: []r3.Vector{
 				{X: 1000, Y: 200, Z: 110},
 				{X: 1000, Y: 320, Z: 110},

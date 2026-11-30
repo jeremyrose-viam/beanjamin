@@ -51,7 +51,6 @@ func TestExpectedWaitSumsOrdersAhead(t *testing.T) {
 	if !ok {
 		t.Fatal("expected an estimate")
 	}
-	// espresso avg 120 - 20 elapsed + 300 + 180.
 	if want := 580 * time.Second; wait != want {
 		t.Errorf("wait = %v, want %v", wait, want)
 	}
@@ -86,7 +85,6 @@ func TestDrinkDurationWindowIsPerDrink(t *testing.T) {
 	d := storeWith(t)
 	logger := logging.NewTestLogger(t)
 	d.record(logger, "iced_latte", 300*time.Second)
-	// Many espressos after it must not push the one iced latte out.
 	for range 5 * drinkDurationWindow {
 		d.record(logger, "espresso", 60*time.Second)
 	}

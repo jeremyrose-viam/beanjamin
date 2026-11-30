@@ -31,7 +31,6 @@ func init() {
 // OrderSensorConfig has no attributes; name the component in the coffee service config instead.
 type OrderSensorConfig struct{}
 
-// Validate accepts any config; the model has no attributes.
 func (cfg *OrderSensorConfig) Validate(string) ([]string, []string, error) {
 	return nil, nil, nil
 }
@@ -97,7 +96,6 @@ func (s *orderSensor) PushOrderReading(r order.Reading) {
 	if r.ExecErr != nil {
 		errMsg = r.ExecErr.Error()
 	}
-	// failedStep is the step label the order errored at; empty on success.
 	failedStep := r.FailedStep
 	if ok {
 		failedStep = ""
