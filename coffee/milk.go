@@ -174,7 +174,7 @@ func (s *beanjaminCoffee) fetchMilkBottle(ctx, cancelCtx context.Context, milk s
 	if err := s.openAndVerifyOpen(ctx); err != nil {
 		return fmt.Errorf("fetch_milk: open gripper: %w", err)
 	}
-	if err := s.runSteps(ctx, cancelCtx, "reach for the milk bottle", s.milkReachSteps(spot, lifted)...); err != nil {
+	if err := s.runSteps(ctx, cancelCtx, "milk_reach", s.milkReachSteps(spot, lifted)...); err != nil {
 		return fmt.Errorf("fetch_milk: %w", err)
 	}
 	if err := s.grabAndVerifyHolding(ctx, milk+" milk"); err != nil {
@@ -251,7 +251,7 @@ func (s *beanjaminCoffee) returnMilkBottle(ctx, cancelCtx context.Context) error
 	s.detachHeldGeometry()
 	s.setHeldMilk("")
 
-	if err := s.runSteps(ctx, cancelCtx, "back away from the milk bottle", s.milkLeaveSteps(spot, lifted)...); err != nil {
+	if err := s.runSteps(ctx, cancelCtx, "milk_leave", s.milkLeaveSteps(spot, lifted)...); err != nil {
 		return fmt.Errorf("return_milk: retreat after releasing the bottle: %w", err)
 	}
 	if err := s.closeGripper(ctx); err != nil {
